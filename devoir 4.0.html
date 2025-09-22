@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>AEP — Plan de développement des compétences (5 parties)</title>
+<style>
+  :root{--bg:#f7f7fb;--card:#ffffff;--line:#e6e6ef;--ink:#1f2937;--muted:#6b7280;--accent:#2563eb}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,Segoe UI,Roboto,Arial,sans-serif}
+  .app{max-width:1200px;margin:22px auto;padding:0 16px}
+  h1{margin:0 0 8px;font-size:24px}
+  h2{font-size:20px;margin:0}
+  h3{font-size:17px;margin:12px 0 6px}
+  header{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+  .pill{background:#eef2ff;color:#3730a3;border-radius:999px;padding:4px 10px;font-size:12px}
+  .bar{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 14px}
+  .btn{border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 12px;cursor:pointer}
+  .btn.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 6px 24px rgba(0,0,0,.04);margin:12px 0}
+  .sec-head{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--line)}
+  .content{padding:14px 16px}
+  .muted{color:var(--muted);font-size:13px}
+  .nav{margin:6px 0 8px}
+  .nav a{display:inline-block;margin-right:8px;margin-bottom:6px;padding:6px 10px;border:1px solid var(--line);border-radius:999px;background:#fff;text-decoration:none;color:var(--ink);font-size:13px}
+  table{width:100%;border-collapse:separate;border-spacing:0;margin-top:10px}
+  th,td{border-bottom:1px solid var(--line);padding:8px;vertical-align:top;text-align:left}
+  thead th{position:sticky;top:0;background:#f4f6ff;z-index:1}
+  th:first-child,td:first-child{position:sticky;left:0;background:#f4f6ff;z-index:2}
+  textarea{width:100%;min-height:32px;border:1px solid var(--line);border-radius:8px;padding:6px;font:inherit}
+  .right{display:flex;gap:8px;justify-content:flex-end;margin-top:10px}
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .chips{display:flex;gap:6px;flex-wrap:wrap}
+  .chip{background:#f1f5f9;border:1px solid var(--line);border-radius:999px;padding:4px 8px;font-size:12px}
+  .totaux{font-weight:700}
+  @media print{
+    .bar,.nav,button{display:none!important}
+    body{background:#fff}
+    .card{box-shadow:none}
+    thead th{position:static}
+    th:first-child,td:first-child{position:static}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <header>
+    <h1>AEP — Plan de développement des compétences</h1>
+    <span class="pill">Document structuré (5 parties) + tableaux interactifs</span>
+  </header>
+
+  <nav class="nav">
+    <a href="#p1">1. Présentation</a>
+    <a href="#p2">2. Cadre légal</a>
+    <a href="#p3">3. Diagnostic</a>
+    <a href="#p4">4. Compétences salariés</a>
+    <a href="#p5">5. Plan d’action</a>
+  </nav>
+
+  <div class="bar">
+    <button class="btn primary" onclick="window.print()">Imprimer / PDF</button>
+    <button class="btn" id="btn-export">Exporter tous les tableaux en CSV</button>
+  </div>
+
+  <!-- 1) PRESENTATION -->
+  <section id="p1" class="card">
+    <div class="sec-head"><h2>1. Présentation de l’entreprise</h2></div>
+    <div class="content">
+      <div class="two-col">
+        <div>
+          <p><b>AEP</b> exerce une double activité :</p>
+          <ul>
+            <li><b>Centre d’affaires</b> (3 pôles) : commercial (développement, domiciliation, location de bureaux), juridique (permanence téléphonique, saisie de documents, conseil), médical (call center).</li>
+            <li><b>Centre de formation (CFA)</b> spécialisé en alternance : administratif, médico-social, hôtellerie-tourisme, commerce.</li>
+          </ul>
+        </div>
+        <div>
+          <p><b>Effectifs</b> :</p>
+          <div class="chips">
+            <span class="chip">13 permanents</span>
+            <span class="chip">≈ 40 vacataires</span>
+            <span class="chip">≈ 200 apprenants/an</span>
+          </div>
+          <p class="muted">Direction : Véronique Padros (Directrice), Didier Padros (Directeur adjoint).</p>
+        </div>
+      </div>
+      <h3>Métiers / fonctions (extraits)</h3>
+      <div class="chips">
+        <span class="chip">Formateurs/trices FPA : Florian, Johanna, Océane</span>
+        <span class="chip">CIP : Grégory</span>
+        <span class="chip">REM : Paul</span>
+        <span class="chip">Secrétaires médicales : Romane, Kaoutar, Manal, Yasmine</span>
+        <span class="chip">Secrétaires admin : Sarah (alt.), Sabine</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2) CADRE LEGAL -->
+ <section id="p2" class="card">
+  <div class="sec-head"><h2>2. Définition du cadre légal & analyse de conformité</h2></div>
+  <div class="content">
+    <h3>2.1 Obligations générales de l’employeur</h3>
+    <ul>
+      <li><b>Code du travail (art. L6321-1)</b> : obligation d’adaptation et maintien de l’employabilité.</li>
+      <li><b>Entretiens professionnels</b> : obligatoires tous les 2 ans + bilan tous les 6 ans.</li>
+      <li><b>Plan de développement des compétences</b> : structure les actions de formation, bilans, VAE.</li>
+    </ul>
+    <p><b>Analyse AEP :</b> plan de formation structuré et CFA existant → conformité. 
+    Vérifier la tenue effective des entretiens professionnels (2 ans/6 ans).</p>
+
+    <h3>2.2 Obligations spécifiques CFA</h3>
+    <ul>
+      <li>Missions CFA : formation théorique et pratique, accompagnement social et professionnel.</li>
+      <li><b>Certification Qualiopi</b> : obligatoire pour financements publics.</li>
+      <li><b>Accessibilité PSH</b> : référent handicap obligatoire.</li>
+      <li>Traçabilité : émargements, suivi insertion, indicateurs qualité.</li>
+    </ul>
+    <p><b>Analyse AEP :</b> certification Qualiopi acquise ✅, référent handicap identifié ✅, dispositifs de suivi en place. 
+    Conforme, sous réserve d’un suivi régulier des indicateurs (assiduité, insertion, satisfaction).</p>
+
+    <h3>2.3 Normes et réglementation complémentaires</h3>
+    <ul>
+      <li><b>RGPD</b> : protection des données personnelles (apprenants, patients).</li>
+      <li><b>Hygiène & sécurité</b> : conformité ERP (établissement recevant du public).</li>
+      <li><b>RSE & égalité</b> : attendues mais non obligatoires.</li>
+    </ul>
+    <p><b>Analyse AEP :</b> gestion des données médicales = vigilance RGPD ⚠️ (registre, procédures). 
+    ERP : pas de non-conformité identifiée mais audit recommandé. 
+    RSE/égalité → démarche à renforcer.</p>
+
+    <h3>Conclusion</h3>
+    <p><b>AEP est globalement conforme</b> aux obligations légales (employeur + CFA). 
+    <br/>⚠️ Points de vigilance : 
+      <ul>
+        <li>Tracer les entretiens professionnels (2 ans/6 ans).</li>
+        <li>Renforcer conformité RGPD (données médicales/apprenants).</li>
+        <li>Formaliser une politique RSE/égalité/accessibilité ERP.</li>
+      </ul>
+    </p>
+  </div>
+</section>
+
+
+  <!-- 3) DIAGNOSTIC -->
+  <section id="p3" class="card">
+    <div class="sec-head"><h2>3. Diagnostic des besoins en compétences</h2></div>
+    <div class="content">
+      <h3>Forces</h3>
+      <ul>
+        <li>Expertise pédagogique, diversité de l’offre, accompagnement individualisé, certifications (Qualiopi), partenariats.</li>
+      </ul>
+      <h3>Besoins prioritaires</h3>
+      <ul>
+        <li>Digitalisation (LMS, e-learning, outils collaboratifs).</li>
+        <li>Innovation pédagogique (AFEST, inclusion PSH, ingénierie FPA avancée).</li>
+        <li>Management intermédiaire et communication interne.</li>
+        <li>Qualité & relation client (accueil, écrits pro, facturation/SESAM-Vitale côté médical).</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 4) COMPETENCES SALARIES -->
+  <section id="p4" class="card">
+    <div class="sec-head"><h2>4. Analyse des compétences des salariés</h2></div>
+    <div class="content">
+      <p class="muted">Cochez si acquis ✅. Utilisez la colonne « Remarques / corrections » pour détailler quoi améliorer. Totaux calculés par personne dans chaque tableau.</p>
+
+      <h3>4.1 Formateurs/trices pour adultes (FPA)</h3>
+      <div id="tbl-formateurs"></div>
+
+      <h3>4.2 Secrétaires médicales</h3>
+      <div id="tbl-sec-med"></div>
+
+      <h3>4.3 Secrétaires administratives</h3>
+      <div id="tbl-sec-admin"></div>
+
+      <h3>4.4 Conseiller en insertion professionnelle (CIP)</h3>
+      <div id="tbl-cip"></div>
+
+      <h3>4.5 Responsable d’établissement marchand (REM)</h3>
+      <div id="tbl-rem"></div>
+
+      <div class="right">
+        <button class="btn" id="btn-clear">Vider toutes les cases</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5) PLAN D'ACTION -->
+  <section id="p5" class="card">
+    <div class="sec-head"><h2>5. Proposition d’un plan d’action</h2></div>
+    <div class="content">
+      <table id="tbl-plan">
+        <thead>
+          <tr>
+            <th>Service / Rôle</th>
+            <th>Actions prioritaires</th>
+            <th>Modalités (présentiel, e-learning, AFEST, ateliers)</th>
+            <th>Échéance (CT/MT/LT)</th>
+            <th>Responsable (CIP/FPA/REM)</th>
+            <th>Indicateurs (Qualiopi, satisfaction, insertion)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th>CFA – FPA</th>
+            <td>Ingénierie pédagogique, e-learning (LMS), AFEST, inclusion PSH</td>
+            <td>E-learning + ateliers internes + AFEST</td>
+            <td>CT (0–6 mois)</td>
+            <td>FPA + REM</td>
+            <td>Participation, assiduité, satisfaction, progression</td>
+          </tr>
+          <tr>
+            <th>Secrétariat médical</th>
+            <td>Doctolib / Crossway / Hellodoc, SESAM-Vitale, accueil & dossiers</td>
+            <td>Présentiel + tutorat + mises en situation</td>
+            <td>MT (6–12 mois)</td>
+            <td>REM + FPA</td>
+            <td>Qualité accueil, délais RDV, erreurs facturation</td>
+          </tr>
+          <tr>
+            <th>Secrétariat administratif</th>
+            <td>ERP/CRM, gestion documentaire, écrits pro, bases comptabilité</td>
+            <td>Présentiel + e-learning + ateliers</td>
+            <td>MT (6–12 mois)</td>
+            <td>REM</td>
+            <td>Taux d’exactitude, délais traitement, satisfaction interne</td>
+          </tr>
+          <tr>
+            <th>CIP – Insertion</th>
+            <td>Outils de suivi, diagnostics, réseau entreprises</td>
+            <td>Formations externes + communautés de pratique</td>
+            <td>CT/MT</td>
+            <td>CIP</td>
+            <td>Taux d’insertion, placements, durée d’accès à l’emploi</td>
+          </tr>
+          <tr>
+            <th>Transversal (tous)</th>
+            <td>Management, communication interne, RSE</td>
+            <td>Ateliers internes + e-learning</td>
+            <td>Continu</td>
+            <td>REM</td>
+            <td>Climat social, indicateurs Qualiopi, réclamations</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+</div>
+
+<script>
+  // ========= Données issues du dossier transmis =========
+  const DATA = {
+    formateurs: {
+      title: "Formateurs/trices pour adultes",
+      people: ["Florian Padros","Johanna Yassine","Océane Barbot"],
+      rows: [
+        // Pédagogiques
+        "Concevoir un programme/module adapté aux objectifs",
+        "Élaborer des supports variés (présentations, fiches, cas, e-learning)",
+        "Adapter les méthodes au public (présentiel, distance, alternance)",
+        "Animer une session (techniques participatives)",
+        "Gérer la dynamique de groupe et l’engagement",
+        "Accompagner la progression et l’évaluation",
+        "Individualiser les parcours (niveaux/besoins)",
+        // Techniques
+        "Maîtrise outils bureautiques/numériques (PowerPoint, Excel, LMS, collaboratifs)",
+        "Ingénierie de formation et ingénierie pédagogique",
+        "Évaluer les compétences et formaliser les acquis",
+        "Compréhension des référentiels (ex. RNCP)",
+        "Suivi administratif (émargements, bilans, financements)",
+        // Relationnelles
+        "Écoute et communication",
+        "Pédagogie, patience, bienveillance",
+        "Motivation et valorisation des apprenants",
+        "Aisance à l’oral, gestion des conflits/échecs",
+        "Travail en équipe (formateurs/coordination)"
+      ]
+    },
+    secMed: {
+      title: "Secrétaires médicales",
+      people: ["Romane","Kaoutar","Manal","Yasmine"],
+      rows: [
+        // Administratives
+        "Accueil physique et téléphonique des patients",
+        "Gestion des rendez-vous et de l’agenda du praticien",
+        "Création/tenue/mise à jour des dossiers médicaux",
+        "Rédaction/frappe courriers médicaux, comptes rendus, certificats",
+        "Classement et archivage des documents",
+        "Facturation, feuilles de soins, télétransmissions (SESAM-Vitale)",
+        // Techniques
+        "Bureautique (Word, Excel, Outlook…)",
+        "Logiciels médicaux (Crossway, Hellodoc, Doctolib, etc.)",
+        "Vocabulaire médical",
+        "Protocoles médicaux et administratifs",
+        // Relationnelles
+        "Écoute et empathie",
+        "Patience et discrétion",
+        "Gestion du stress et des urgences",
+        "Excellente expression orale et écrite",
+        "Sens du service et de l’organisation"
+      ]
+    },
+    secAdmin: {
+      title: "Secrétaires administratives",
+      people: ["Sarah (alternance)","Sabine"],
+      rows: [
+        // Administratives
+        "Accueil téléphonique et physique",
+        "Rédaction/mise en forme courriers, notes, comptes rendus",
+        "Gestion du courrier entrant et sortant",
+        "Suivi des dossiers administratifs",
+        "Organisation de réunions, déplacements et agendas",
+        "Classement et archivage des documents",
+        "Saisie / mise à jour bases de données ou fichiers internes",
+        // Techniques
+        "Bureautique (Word, Excel, PowerPoint, Outlook)",
+        "Logiciels de gestion administrative (ERP, CRM, etc.)",
+        "Gestion documentaire",
+        "Notions de base en comptabilité/gestion",
+        // Relationnelles
+        "Organisation et rigueur",
+        "Discrétion et confidentialité",
+        "Bon relationnel et sens de l’écoute",
+        "Autonomie et travail en équipe",
+        "Réactivité et gestion des priorités"
+      ]
+    },
+    cip: {
+      title: "Conseiller en insertion professionnelle (CIP)",
+      people: ["Grégory Lidoine"],
+      rows: [
+        // Accompagnement
+        "Accueillir, écouter et diagnostiquer la situation globale",
+        "Identifier les freins à l’insertion (qualification, mobilité, langue, santé…)",
+        "Construire un parcours individualisé (besoins/projets)",
+        "Conseiller orientation/métiers/formations/marché de l’emploi",
+        "Préparer aux entretiens, CV, lettres de motivation",
+        "Suivre et ajuster le parcours dans la durée",
+        "Mobiliser aides sociales/financières/logistiques (mobilité, garde d’enfant…)",
+        // Techniques
+        "Dispositifs d’insertion (Pôle emploi, missions locales, SIAE…)",
+        "Dispositifs de formation et alternance",
+        "Outils de diagnostic et bilan de compétences",
+        "Outils numériques (logiciels de suivi, plateformes emploi/formation)",
+        "Rédaction de bilans d’accompagnement et rapports d’activité",
+        // Relationnelles
+        "Empathie, écoute active, bienveillance",
+        "Pédagogie et diplomatie",
+        "Motivation/valorisation des publics en difficulté",
+        "Rigueur, organisation, autonomie",
+        "Travail en réseau/partenariat (entreprises, CFA, institutions)"
+      ]
+    },
+    rem: {
+      title: "Responsable d’établissement marchand (REM)",
+      people: ["Paul Salembier"],
+      rows: [
+        // Commerciales
+        "Analyse des performances (CA, marges, panier moyen…)",
+        "Promotions et stratégies de fidélisation",
+        "Animation des ventes et développement du CA",
+        "Suivi des KPI et tableaux de bord",
+        "Techniques de merchandising (mise en valeur, implantation)",
+        // Gestion
+        "Approvisionnements, stocks, inventaires",
+        "Commandes, livraisons, relations fournisseurs",
+        "Élaboration et suivi du budget du point de vente",
+        "Trésorerie, encaissements, reporting",
+        "Respect normes hygiène/sécurité/réglementation commerciale",
+        // Managériales
+        "Recrutement, intégration, formation collaborateurs",
+        "Animation/motivation/encadrement des équipes",
+        "Planification des plannings/remplacements",
+        "Évaluation des performances, gestion des conflits",
+        "Climat de travail positif et orienté client",
+        // Relationnelles/comportementales
+        "Sens du service et satisfaction client",
+        "Leadership et initiative",
+        "Rigueur, réactivité, organisation",
+        "Gestion de la pression et atteinte d’objectifs",
+        "Communication et capacité à fédérer"
+      ]
+    }
+  };
+
+  // ========= Moteur de rendu de tableaux par rôle =========
+  function renderRoleTable(containerId, roleData){
+    const container = document.getElementById(containerId);
+    const colCount = roleData.people.length;
+    // Build table
+    const tbl = document.createElement('table');
+    const thead = document.createElement('thead');
+    const trh = document.createElement('tr');
+    // header cells
+    const thSkill = document.createElement('th'); thSkill.textContent = 'Compétence';
+    trh.appendChild(thSkill);
+    roleData.people.forEach(p=>{ const th=document.createElement('th'); th.textContent=p; trh.appendChild(th); });
+    const thNotes = document.createElement('th'); thNotes.textContent = 'Remarques / corrections'; trh.appendChild(thNotes);
+    thead.appendChild(trh);
+    tbl.appendChild(thead);
+
+    const tbody = document.createElement('tbody');
+    roleData.rows.forEach((label, idx)=>{
+      const tr = document.createElement('tr');
+      const th = document.createElement('th'); th.textContent = label; tr.appendChild(th);
+      for(let i=0;i<colCount;i++){ const td=document.createElement('td'); td.innerHTML='<input type="checkbox" />'; tr.appendChild(td); }
+      const tdNotes = document.createElement('td'); tdNotes.innerHTML = '<textarea placeholder="Notes..."></textarea>'; tr.appendChild(tdNotes);
+      tbody.appendChild(tr);
+    });
+    tbl.appendChild(tbody);
+
+    const tfoot = document.createElement('tfoot');
+    const trf = document.createElement('tr'); trf.className='totaux';
+    const thTot = document.createElement('th'); thTot.textContent = 'Totaux ✔️ par personne'; trf.appendChild(thTot);
+    for(let i=0;i<colCount;i++){ const td=document.createElement('td'); td.textContent='0'; td.dataset.totalCol=i; trf.appendChild(td); }
+    const tdDash = document.createElement('td'); tdDash.textContent='—'; trf.appendChild(tdDash);
+    tfoot.appendChild(trf);
+    tbl.appendChild(tfoot);
+
+    // listeners pour mettre à jour les totaux
+    tbl.addEventListener('change', ()=>{
+      const colTotals = Array(colCount).fill(0);
+      tbody.querySelectorAll('tr').forEach(row=>{
+        [...row.querySelectorAll('td')].slice(0,colCount).forEach((cell, i)=>{
+          const cb = cell.querySelector('input[type="checkbox"]');
+          if(cb && cb.checked) colTotals[i]++;
+        });
+      });
+      [...tfoot.querySelectorAll('td')].forEach(td=>{
+        if(td.dataset.totalCol !== undefined) td.textContent = colTotals[td.dataset.totalCol|0];
+      });
+    });
+
+    container.innerHTML = ''; container.appendChild(tbl);
+  }
+
+  // Rendu des 5 tableaux de compétences (par rôle)
+  renderRoleTable('tbl-formateurs', DATA.formateurs);
+  renderRoleTable('tbl-sec-med',   DATA.secMed);
+  renderRoleTable('tbl-sec-admin', DATA.secAdmin);
+  renderRoleTable('tbl-cip',       DATA.cip);
+  renderRoleTable('tbl-rem',       DATA.rem);
+
+  // Vider toutes les cases
+  document.getElementById('btn-clear').addEventListener('click', ()=>{
+    document.querySelectorAll('input[type="checkbox"]').forEach(cb=>cb.checked=false);
+    // Re-déclenche calcul totaux
+    document.querySelectorAll('table').forEach(tbl=>tbl.dispatchEvent(new Event('change')));
+  });
+
+  // Export CSV (concatène tous les tableaux de compétences + plan d’action)
+  document.getElementById('btn-export').addEventListener('click', ()=>{
+    const blocks = [];
+    function tableToCSV(tbl, title){
+      const rows = [];
+      rows.push([title]); // titre au-dessus
+      const headers = [...tbl.querySelectorAll('thead th')].map(th=>th.textContent.trim());
+      rows.push(headers);
+      tbl.querySelectorAll('tbody tr').forEach(tr=>{
+        const cells = [tr.querySelector('th').textContent.trim()];
+        const tds = tr.querySelectorAll('td');
+        for(let i=0;i<tds.length-1;i++){
+          const cb = tds[i].querySelector('input[type="checkbox"]'); cells.push(cb && cb.checked ? '1' : '0');
+        }
+        const note = tds[tds.length-1].querySelector('textarea')?.value || '';
+        cells.push(note);
+        rows.push(cells);
+      });
+      rows.push([]); // ligne vide après chaque tableau
+      return rows;
+    }
+    // Compétences
+    document.querySelectorAll('#p4 table').forEach((tbl, i)=>{
+      const title = tbl.closest('.content').querySelectorAll('h3')[i] ? tbl.closest('.content').querySelectorAll('h3')[i].textContent : 'Compétences';
+      blocks.push(...tableToCSV(tbl, title));
+    });
+    // Plan d’action
+    const plan = document.getElementById('tbl-plan');
+    const planRows = [];
+    planRows.push(['Plan d’action']);
+    planRows.push([...plan.querySelectorAll('thead th')].map(th=>th.textContent.trim()));
+    plan.querySelectorAll('tbody tr').forEach(tr=>{
+      planRows.push([...tr.children].map(td=>td.textContent.trim()));
+    });
+    blocks.push(...planRows);
+
+    // Sérialisation CSV
+    const csv = blocks.map(arr => arr.map(v=>{
+      const s = String(v).replace(/"/g,'""');
+      return /[",;\n]/.test(s) ? `"${s}"` : s;
+    }).join(';')).join('\n');
+
+    const blob = new Blob([csv], {type:'text/csv;charset=utf-8;'});
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'AEP_plan_competences.csv';
+    a.click();
+    URL.revokeObjectURL(a.href);
+  });
+</script>
+</body>
+</html>
